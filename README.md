@@ -1,55 +1,55 @@
 # Caro Game
 
-Desktop application choi **Co Caro (Gomoku)** voi AI, xay dung bang **Java Swing**. Du an the hien ky nang lap trinh huong doi tuong, thiet ke giao dien desktop va trien khai thuat toan tim kiem trong tri tue nhan tao.
+Ứng dụng desktop chơi **Cờ Caro (Gomoku)** với AI, xây dựng bằng **Java Swing**. Dự án thể hiện kỹ năng lập trình hướng đối tượng, thiết kế giao diện desktop và triển khai thuật toán tìm kiếm trong trí tuệ nhân tạo.
 
 ---
 
-## Tong quan
+## Tổng Quan
 
-**Caro Game** la ung dung cho phep nguoi choi (X) dau voi AI (O) tren ban co 19x19. AI su dung thuat toan **Alpha-Beta Pruning** ket hop **Heuristic Evaluation** de chon nuoc di toi uu, can bang giua tan cong va phong thu.
+**Caro Game** là ứng dụng cho phép người chơi (X) đấu với AI (O) trên bàn cờ 19×19. AI sử dụng thuật toán **Alpha-Beta Pruning** kết hợp **Heuristic Evaluation** để chọn nước đi tối ưu, cân bằng giữa tấn công và phòng thủ.
 
-| Thong tin | Chi tiet |
+| Thông Tin | Chi Tiết |
 |-----------|----------|
-| **Ngon ngu** | Java |
-| **Giao dien** | Java Swing (Desktop) |
-| **Thuat toan AI** | Alpha-Beta Pruning + Heuristic |
-| **Phu thuoc** | Khong (chi can JDK) |
-| **Nen tang** | Windows / macOS / Linux |
+| **Ngôn Ngữ** | Java |
+| **Giao Diện** | Java Swing (Desktop) |
+| **Thuật Toán AI** | Alpha-Beta Pruning + Heuristic |
+| **Phụ Thuộc** | Không (chỉ cần JDK) |
+| **Nền Tảng** | Windows / macOS / Linux |
 
 ---
 
-## Tinh nang
+## Tính Năng
 
-- Ban co **19x19**, thang khi tao **5 quan lien tiep** (ngang, doc, cheo)
-- AI tu dong phan tich va danh sau luot nguoi choi
-- Hai che do: **Nguoi danh truoc** hoac **AI danh truoc**
-- Bang diem theo doi so tran thang/thua
-- Tuy chinh mau sac: nen, o vuong, mau X, mau O
-- Luu cau hinh tu dong vao file `file/setting.txt`
-- Nut **Info** va **Introduce** mo popup gioi thieu du an va luat choi
-
----
-
-## Cach choi
-
-1. **Click 1 lan** vao o de xem truoc (highlight)
-2. **Double-click** vao o trong de danh quan **X**
-3. AI se tu dong danh quan **O**
-4. Thang khi tao duoc 5 quan lien tiep; hoa khi ban co day
+- Bàn cờ **19×19**, thắng khi tạo **5 quân liên tiếp** (ngang, dọc, chéo)
+- AI tự động phân tích và đánh sau lượt người chơi
+- Hai chế độ: **Người đánh trước** hoặc **AI đánh trước**
+- Bảng điểm theo dõi số trận thắng/thua
+- Tùy chỉnh màu sắc: nền, ô vuông, màu X, màu O
+- Lưu cấu hình tự động vào file `file/setting.txt`
+- Nút **Info** và **Introduce** mở popup giới thiệu dự án và luật chơi
 
 ---
 
-## Kien truc du an
+## Cách Chơi
 
-Du an duoc to chuc theo mo hinh phan lop (layered architecture):
+1. **Click 1 lần** vào ô để xem trước (highlight)
+2. **Double-click** vào ô trống để đánh quân **X**
+3. AI sẽ tự động đánh quân **O**
+4. Thắng khi tạo được 5 quân liên tiếp; hòa khi bàn cờ đầy
+
+---
+
+## Kiến Trúc Dự Án
+
+Dự án được tổ chức theo mô hình phân lớp (Layered Architecture):
 
 ```
 src/caro/
-├── view/       # Giao dien Swing (App, Notification)
+├── view/       # Giao diện Swing (App, Notification)
 ├── bo/         # Business logic & AI engine (CaroAI, Heuristic)
-├── bean/       # Model du lieu (State, Cell, Setting, ...)
-├── dao/        # Luu/doc cau hinh (SettingDao)
-└── values/     # Hang so & thong diep (Value)
+├── bean/       # Model dữ liệu (State, Cell, Setting, ...)
+├── dao/        # Lưu/đọc cấu hình (SettingDao)
+└── values/     # Hằng số & thông điệp (Value)
 ```
 
 ```mermaid
@@ -85,48 +85,48 @@ flowchart TB
 
 ---
 
-## Thuat toan AI
+## Thuật Toán AI
 
 ### 1. Alpha-Beta Pruning
 
-AI su dung thuat toan **Minimax** voi **Alpha-Beta Pruning** de cat tia cac nhanh tim kiem khong can thiet.
+AI sử dụng thuật toán **Minimax** với **Alpha-Beta Pruning** để cắt tỉa các nhánh tìm kiếm không cần thiết, giảm độ phức tạp so với duyệt đầy đủ.
 
-- **Do sau tim kiem:** 3 lop (`MAX_DEPTH = 3`)
-- **Nhanh toi da moi cap:** 8 nuoc di (`MAX_NUM_OF_HIGHEST_CELL_LIST = 8`)
-- AI (Max) toi da hoa diem; User (Min) toi thieu hoa diem
+- **Độ sâu tìm kiếm:** 3 lớp (`MAX_DEPTH = 3`)
+- **Nhánh tối đa mỗi cấp:** 8 nước đi (`MAX_NUM_OF_HIGHEST_CELL_LIST = 8`)
+- AI (Max) tối đa hóa điểm; Người chơi (Min) tối thiểu hóa điểm
 
 ### 2. Heuristic Evaluation
 
-Ham danh gia tinh diem dua tren cac **mau quan** (pattern) tren ban co:
+Hàm đánh giá tính điểm dựa trên các **mẫu quân** (pattern) trên bàn cờ:
 
-| Loai mau | Vi du | Trong so |
+| Loại Mẫu | Ví Dụ | Trọng Số |
 |----------|-------|----------|
-| 2 quan mo | `00110` | 4 |
-| 3 quan | `01110` | 8 |
-| 4 quan (sap thang) | `01111` | 1000 |
-| 5 quan (thang) | `11111` | 100000 |
+| 2 quân mở | `00110` | 4 |
+| 3 quân | `01110` | 8 |
+| 4 quân (sắp thắng) | `01111` | 1000 |
+| 5 quân (thắng) | `11111` | 100000 |
 
-- Quet theo **4 huong**: ngang, doc, cheo chinh, cheo phu
-- Moi o trong duoc cham diem **tan cong** va **phong thu**
-- Diem o bi nhan doi khi co **4 quan lien tiep**
+- Quét theo **4 hướng**: ngang, dọc, chéo chính, chéo phụ
+- Mỗi ô trống được chấm điểm **tấn công** và **phòng thủ**
+- Điểm ô bị nhân đôi khi có **4 quân liên tiếp** (mối đe dọa thắng)
 
-### 3. Luong chon nuoc di
+### 3. Luồng Chọn Nước Đi
 
 ```
-1. Danh gia diem tung o trong tren ban co hien tai
-2. Loc ra top 8 o co diem cao nhat
-3. Voi moi o candidate, chay Alpha-Beta de du doan
-4. Chon ngau nhien trong cac nuoc di co diem tot nhat
+1. Đánh giá điểm từng ô trống trên bàn cờ hiện tại
+2. Lọc ra top 8 ô có điểm cao nhất
+3. Với mỗi ô candidate, chạy Alpha-Beta để dự đoán
+4. Chọn ngẫu nhiên trong các nước đi có điểm tốt nhất (tránh lặp lại)
 ```
 
 ---
 
-## Yeu cau he thong
+## Yêu Cầu Hệ Thống
 
-- **JDK 17** tro len (khuyen nghi JDK 17 hoac 21)
-- Khong can cai them thu vien ben ngoai
+- **JDK 17** trở lên (khuyến nghị JDK 17 hoặc 21)
+- Không cần cài thêm thư viện bên ngoài
 
-Kiem tra Java da cai:
+Kiểm tra Java đã cài:
 
 ```bash
 java -version
@@ -135,16 +135,16 @@ javac -version
 
 ---
 
-## Cach chay du an
+## Cách Chạy Dự Án
 
-### Cach 1: Script (Windows - khuyen dung)
+### Cách 1: Script (Windows — khuyến nghị)
 
 ```bash
 scripts\build.bat
 scripts\run.bat
 ```
 
-### Cach 2: Command line
+### Cách 2: Command Line
 
 ```bash
 mkdir -p out/production/carogame
@@ -159,90 +159,95 @@ javac -encoding UTF-8 -d out/production/carogame \
 java -cp out/production/carogame caro.view.App
 ```
 
-> **Luu y:** Chay tu thu muc goc project de ung dung doc duoc `file/setting.txt` va `file/img/icon.png`.
+> **Lưu ý:** Chạy từ thư mục gốc project để ứng dụng đọc được `file/setting.txt` và `file/img/icon.png`.
 
-### Cach 3: IntelliJ IDEA
+### Cách 3: IntelliJ IDEA
 
-1. Mo IntelliJ IDEA → **Open** → chon thu muc `Caro-Game`
-2. Dat `src` lam **Sources Root**
-3. Tao Run Configuration:
+1. Mở IntelliJ IDEA → **Open** → chọn thư mục `Caro-Game`
+2. Đặt `src` làm **Sources Root**
+3. Tạo Run Configuration:
    - **Main class:** `caro.view.App`
-   - **Working directory:** thu muc goc `Caro-Game`
-4. Nhan **Run**
+   - **Working directory:** thư mục gốc `Caro-Game`
+4. Nhấn **Run**
 
-### Test AI (khong GUI)
+### Test AI (Không GUI)
 
 ```bash
 java -cp out/production/carogame caro.bo.TestAI
 ```
 
+Chạy 5 lượt random giữa người chơi và AI, in kết quả ra console.
+
 ---
 
-## Cau truc thu muc
+## Cấu Trúc Thư Mục
 
 ```
 Caro-Game/
-├── README.md
-├── LICENSE
+├── README.md                 # Tài liệu dự án
+├── LICENSE                   # Giấy phép MIT
 ├── .gitignore
 ├── file/
-│   ├── setting.txt
-│   └── img/icon.png
+│   ├── setting.txt           # Cấu hình mặc định
+│   └── img/
+│       └── icon.png          # Icon ứng dụng
 ├── scripts/
-│   ├── build.bat
-│   └── run.bat
+│   ├── build.bat             # Script biên dịch (Windows)
+│   └── run.bat               # Script chạy game (Windows)
 └── src/caro/
-    ├── bean/
-    ├── bo/
-    ├── dao/
-    ├── values/
-    └── view/
+    ├── bean/                 # Model
+    ├── bo/                   # AI & logic game
+    ├── dao/                  # File I/O
+    ├── values/               # Hằng số
+    └── view/                 # Giao diện
 ```
 
 ---
 
-## Cau hinh
+## Cấu Hình
 
-File `file/setting.txt` (5 dong):
+File `file/setting.txt` (5 dòng):
 
 ```
-<R>,<G>,<B>    # Mau nen
-<R>,<G>,<B>    # Mau o vuong
-<R>,<G>,<B>    # Mau chu X
-<R>,<G>,<B>    # Mau chu O
-<mode>         # 0 = nguoi truoc, 1 = AI truoc
+<R>,<G>,<B>    # Màu nền
+<R>,<G>,<B>    # Màu ô vuông
+<R>,<G>,<B>    # Màu chữ X
+<R>,<G>,<B>    # Màu chữ O
+<mode>         # 0 = người trước, 1 = AI trước
 ```
 
-Cac tham so AI trong `src/caro/values/Value.java`:
+Thay đổi màu sắc hoặc chế độ chơi trong game sẽ tự động lưu vào file này.
 
-| Tham so | Mac dinh | Mo ta |
+Các tham số AI có thể điều chỉnh trong `src/caro/values/Value.java`:
+
+| Tham Số | Mặc Định | Mô Tả |
 |---------|----------|-------|
-| `SIZE` | 19 | Kich thuoc ban co |
-| `MAX_DEPTH` | 3 | Do sau Alpha-Beta |
-| `MAX_NUM_OF_HIGHEST_CELL_LIST` | 8 | So nuoc di candidate moi cap |
+| `SIZE` | 19 | Kích thước bàn cờ |
+| `MAX_DEPTH` | 3 | Độ sâu Alpha-Beta |
+| `MAX_NUM_OF_HIGHEST_CELL_LIST` | 8 | Số nước đi candidate mỗi cấp |
 
 ---
 
-## Ky nang the hien qua du an
+## Kỹ Năng Thể Hiện Qua Dự Án
 
-- **OOP & Design Patterns:** Phan lop view / business / data access
+- **OOP & Design Patterns:** Phân lớp View / Business / Data Access
 - **Swing GUI:** Event handling, custom border, color picker
 - **AI / Search Algorithms:** Alpha-Beta pruning, heuristic design
-- **File I/O:** Luu doc cau hinh UTF-8
-- **Clean Code:** Tach module ro rang, de bao tri va mo rong
+- **File I/O:** Lưu/đọc cấu hình UTF-8
+- **Clean Code:** Tách module rõ ràng, dễ bảo trì và mở rộng
 
 ---
 
-## Huong phat trien
+## Hướng Phát Triển
 
-- [ ] Them che do choi 2 nguoi (PvP)
-- [ ] Ho tro undo/redo nuoc di
-- [ ] Tang do sau tim kiem hoac dung iterative deepening
-- [ ] Dong goi thanh file `.jar` de phan phoi
-- [ ] Them unit test cho logic thang/thua va heuristic
+- [ ] Thêm chế độ chơi 2 người (PvP)
+- [ ] Hỗ trợ undo/redo nước đi
+- [ ] Tăng độ sâu tìm kiếm hoặc dùng iterative deepening
+- [ ] Đóng gói thành file `.jar` để phân phối
+- [ ] Thêm unit test cho logic thắng/thua và heuristic
 
 ---
 
-## License
+## Giấy Phép
 
-Du an phat hanh duoi giay phep [MIT](LICENSE).
+Dự án phát hành dưới giấy phép [MIT](LICENSE).
