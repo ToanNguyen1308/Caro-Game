@@ -1,0 +1,50 @@
+package caro.bean;
+
+public class Cell {
+    private int x;
+    private int y;
+    private int selected;
+
+    public Cell() {
+        this.x = -1;
+        this.y = -1;
+        this.selected = 0;
+    }
+
+    public Cell(int x, int y) {
+        this.x = x;
+        this.y = y;
+        this.selected = 0;
+    }
+
+    public Cell(int x, int y, int selected) {
+        this.x = x;
+        this.y = y;
+        this.selected = selected;
+    }
+
+    public void setLocation(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getX() {
+        return this.x;
+    }
+
+    public int getY() {
+        return this.y;
+    }
+
+    public int getSelected() {
+        return this.selected;
+    }
+
+    public void setSelected(int selected) {
+        this.selected = selected;
+    }
+
+    public boolean isClickable() {
+        return this.selected == 0;
+    }
+}
